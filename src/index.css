@@ -1,0 +1,170 @@
+/* Google Fonts - Must be first */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   DSMS - Cyberpunk HUD Design System
+   ============================================ */
+
+/* Keyframes */
+@keyframes pulse-cyan {
+
+  0%,
+  100% {
+    box-shadow: 0 0 5px #00F0FF, 0 0 10px #00F0FF;
+  }
+
+  50% {
+    box-shadow: 0 0 20px #00F0FF, 0 0 40px #00F0FF;
+  }
+}
+
+@keyframes flash-red {
+
+  0%,
+  100% {
+    border-color: #FF003C;
+  }
+
+  50% {
+    border-color: transparent;
+  }
+}
+
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+
+  20% {
+    transform: translate(-2px, 2px);
+  }
+
+  40% {
+    transform: translate(-2px, -2px);
+  }
+
+  60% {
+    transform: translate(2px, 2px);
+  }
+
+  80% {
+    transform: translate(2px, -2px);
+  }
+
+  100% {
+    transform: translate(0);
+  }
+}
+
+@keyframes scan {
+  0% {
+    background-position: 0 -100%;
+  }
+
+  100% {
+    background-position: 0 100%;
+  }
+}
+
+/* Base Styles */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    @apply font-sans bg-void text-white antialiased;
+  }
+
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-void;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cyan-dim rounded;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-cyan;
+  }
+}
+
+/* Custom Components */
+@layer components {
+  .glass-panel {
+    @apply bg-glass backdrop-blur-xl border border-glass-border rounded-lg;
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+  }
+
+  .glow-radium {
+    box-shadow: 0 0 20px rgba(255, 0, 60, 0.5);
+  }
+
+  .text-glow-cyan {
+    text-shadow: 0 0 10px #00F0FF;
+  }
+
+  .text-glow-radium {
+    text-shadow: 0 0 10px #FF003C;
+  }
+}
+
+/* Mapbox Overrides */
+.mapboxgl-ctrl-group {
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.mapboxgl-ctrl-group button {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.mapboxgl-ctrl-group button:hover {
+  background: rgba(0, 240, 255, 0.1) !important;
+}
+
+.mapboxgl-ctrl-group button:last-child {
+  border-bottom: none !important;
+}
+
+/* Draw Control Styling */
+.mapbox-gl-draw_ctrl-draw-btn {
+  filter: brightness(0) invert(1);
+}
+
+.mapbox-gl-draw_polygon,
+.mapbox-gl-draw_line,
+.mapbox-gl-draw_trash {
+  background-color: transparent !important;
+}
+
+.mapbox-gl-draw_ctrl-draw-btn.active {
+  background-color: rgba(0, 240, 255, 0.2) !important;
+}
